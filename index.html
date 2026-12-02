@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Morgan | Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #11151b;
+    --panel: #181e27;
+    --line: #2b3441;
+    --text: #dfe3e8;
+    --muted: #93a0b1;
+    --accent: #86bfe0;
+    --font: "Courier Prime", "Courier New", Courier, ui-monospace, monospace;
+    --nav-h: 64px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  a { color: var(--accent); text-underline-offset: 4px; }
+  a:hover { color: #fff; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .wrap { width: min(100% - 2.5rem, 46rem); margin-inline: auto; }
+
+  /* Navigation */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    height: var(--nav-h);
+    background: rgba(17, 21, 27, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+  .brand { color: var(--text); font-weight: 700; text-decoration: none; }
+  .menu { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; align-items: center; }
+  .menu > li { position: relative; }
+  .menu a, .menu button.tab {
+    display: block; padding: 0.5rem 0.9rem;
+    font: inherit; color: var(--muted);
+    background: none; border: 0; border-radius: 4px;
+    text-decoration: none; cursor: pointer;
+  }
+  .menu a:hover, .menu button.tab:hover, .menu .open > button.tab { color: var(--text); background: var(--panel); }
+  .menu button.tab::after { content: " +"; }
+  .menu .open > button.tab::after { content: " \2212"; }
+
+  .dropdown {
+    position: absolute; right: 0; top: calc(100% + 6px);
+    min-width: 17rem; margin: 0; padding: 0.4rem; list-style: none;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity .15s, transform .15s, visibility .15s;
+  }
+  .dropdown a { color: var(--text); padding: 0.6rem 0.8rem; }
+  .dropdown small { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
+  .dropdown a:hover { background: var(--bg); color: var(--accent); }
+  .has-dropdown:hover > .dropdown,
+  .has-dropdown.open > .dropdown { opacity: 1; visibility: visible; transform: none; }
+
+  .burger {
+    display: none; background: none; border: 1px solid var(--line); color: var(--text);
+    font: inherit; padding: 0.35rem 0.75rem; border-radius: 4px; cursor: pointer;
+  }
+
+  /* Hero */
+  .hero { padding: clamp(4rem, 14vh, 9rem) 0 clamp(3rem, 9vh, 6rem); }
+  .hero p.hi { color: var(--muted); margin: 0 0 1.25rem; }
+  .hero h1 {
+    font-size: clamp(1.9rem, 5.5vw, 3rem); line-height: 1.2; font-weight: 700;
+    margin: 0 0 1.5rem; letter-spacing: -0.01em; min-height: 3.6em;
+  }
+  .cursor {
+    display: inline-block; width: 0.6ch; height: 1em; margin-left: 2px;
+    background: var(--accent); vertical-align: -0.12em;
+    animation: blink 1.05s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero p.bio { max-width: 60ch; margin: 0 0 2rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-block; padding: 0.65rem 1.1rem; border-radius: 4px;
+    border: 1px solid var(--accent); color: var(--accent); text-decoration: none;
+  }
+  .btn.solid { background: var(--accent); color: #0d1218; font-weight: 700; }
+  .btn:hover { background: #fff; color: #0d1218; border-color: #fff; }
+
+  /* Sections */
+  section.block { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.5rem; margin: 0 0 1.75rem; }
+  .project { padding: 1.4rem 0; border-bottom: 1px dashed var(--line); }
+  .project:last-child { border-bottom: 0; }
+  .project h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+  .project p { margin: 0 0 0.6rem; max-width: 62ch; }
+  .tags { color: var(--muted); font-size: 0.92rem; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin-top: 1.75rem; }
+  .skills div { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; }
+  .skills strong { display: block; margin-bottom: 0.25rem; }
+  .skills span { color: var(--muted); font-size: 0.95rem; }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); background: var(--panel); padding: 3rem 0; }
+  footer h2 { margin-bottom: 0.75rem; }
+  footer p { margin: 0 0 1.25rem; color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .copy { margin-top: 2rem; font-size: 0.9rem; color: var(--muted); }
+
+  /* Mobile */
+  @media (max-width: 720px) {
+    .burger { display: block; }
+    .menu {
+      position: absolute; left: 0; right: 0; top: var(--nav-h);
+      flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      padding: 0.5rem 1.25rem 1rem; display: none;
+    }
+    .menu.show { display: flex; }
+    .menu a, .menu button.tab { width: 100%; text-align: left; padding: 0.8rem 0.5rem; }
+    .has-dropdown:hover > .dropdown { opacity: 0; visibility: hidden; }
+    .dropdown {
+      position: static; display: none; opacity: 1; visibility: visible; transform: none;
+      box-shadow: none; min-width: 0; margin: 0 0 0.5rem 0.75rem;
+    }
+    .has-dropdown.open > .dropdown { display: block; opacity: 1; visibility: visible; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .cursor { animation: none; }
+    .dropdown { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home">alex.morgan</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#home">Home</a></li>
+      <li class="has-dropdown" id="projNav">
+        <button class="tab" id="projBtn" aria-expanded="false" aria-haspopup="true">Projects</button>
+        <ul class="dropdown" aria-label="Projects">
+          <li><a href="#churn">Churn forecasting<small>Who will cancel, and when</small></a></li>
+          <li><a href="#demand">Demand planning<small>Weekly sales at store level</small></a></li>
+          <li><a href="#notes">Clinical note search<small>Finding signals in free text</small></a></li>
+        </ul>
+      </li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <p class="hi">Hi, I’m Alex Morgan. Data scientist, Salt Lake City.</p>
+      <h1 id="headline" data-text="I turn messy data into decisions people can act on."><span id="typed">I turn messy data into decisions people can act on.</span><span class="cursor" aria-hidden="true"></span></h1>
+      <p class="bio">Six years building forecasting and machine learning systems for healthcare and retail teams. I like clear questions, honest baselines, and models that survive contact with production.</p>
+      <div class="btns">
+        <a class="btn solid" href="#projects">See my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <article class="project" id="churn">
+        <h3>Churn forecasting</h3>
+        <p>Survival model that ranks subscribers by cancellation risk, so the retention team contacts the right people first.</p>
+        <span class="tags">Python, lifelines, XGBoost, dbt</span>
+      </article>
+      <article class="project" id="demand">
+        <h3>Demand planning</h3>
+        <p>Hierarchical time-series forecasts for 400 stores, reconciled from SKU to region and refreshed every week.</p>
+        <span class="tags">Prophet, Spark, Airflow</span>
+      </article>
+      <article class="project" id="notes">
+        <h3>Clinical note search</h3>
+        <p>Entity extraction and semantic search across free-text notes, built with clinicians to cut chart review time.</p>
+        <span class="tags">PyTorch, spaCy, FAISS</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p>I started in applied statistics and moved into machine learning because I wanted my analysis to ship. I work best close to the people who use the results, whether that is a clinic, a merchandising team, or a product squad.</p>
+      <p>Away from the keyboard I hike the Wasatch and bake bread, both of which reward patience and good measurement.</p>
+      <div class="skills">
+        <div><strong>Modeling</strong><span>Forecasting, survival analysis, NLP, causal inference</span></div>
+        <div><strong>Tools</strong><span>Python, SQL, Spark, dbt, PyTorch, scikit-learn</span></div>
+        <div><strong>Delivery</strong><span>Experiment design, MLOps, dashboards, stakeholder write-ups</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Open to data science roles and consulting. Email works too: hello@alexmorgan.dev</p>
+    <div class="links">
+      <a class="btn" href="https://www.linkedin.com/in/your-handle" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/your-handle" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="copy">© 2026 Alex Morgan</p>
+  </div>
+</footer>
+
+<script>
+  // Nav: mobile menu + projects dropdown (hover on desktop, click/tap everywhere)
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  var projNav = document.getElementById('projNav');
+  var projBtn = document.getElementById('projBtn');
+
+  function setDropdown(open) {
+    projNav.classList.toggle('open', open);
+    projBtn.setAttribute('aria-expanded', String(open));
+  }
+  burger.addEventListener('click', function () {
+    var show = menu.classList.toggle('show');
+    burger.setAttribute('aria-expanded', String(show));
+  });
+  projBtn.addEventListener('click', function () {
+    setDropdown(!projNav.classList.contains('open'));
+  });
+  document.addEventListener('click', function (e) {
+    if (!projNav.contains(e.target)) setDropdown(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { setDropdown(false); projBtn.focus(); }
+  });
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) {
+      setDropdown(false);
+      menu.classList.remove('show');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Hero: typewriter effect (skipped for reduced motion)
+  (function () {
+    var el = document.getElementById('typed');
+    var full = document.getElementById('headline').dataset.text;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var i = 0;
+    el.textContent = '';
+    (function tick() {
+      el.textContent = full.slice(0, ++i);
+      if (i < full.length) setTimeout(tick, 42);
+    })();
+  })();
+</script>
+</body>
+</html>
